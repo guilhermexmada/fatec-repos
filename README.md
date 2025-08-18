@@ -53,8 +53,9 @@ Alguns exemplos de sistemas operacionais para computadores são Windows, macOS e
 2. Modelos OSI e TCP/IP
 3. Endereçamento IPv4 e cálculo de subredes
 4. Dispositivos de rede e cabeamento
-5. Cisco Packet Tracer: linha de comando em Switch e protocolos de rede
-6. Draw.io: diagramação de rede
+5. Conectores RJ45: Crimpagem de padrões T568A e T568B macho e fêmea
+6. Cisco Packet Tracer: linha de comando em Switch Cisco e protocolos de rede
+7. Draw.io: diagramação de rede
 
 ## ✏️ Meu aprendizado em Sistemas Operacionais
 1. Oracle Virtual Box e Rufus

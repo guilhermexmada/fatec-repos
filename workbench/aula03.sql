@@ -53,10 +53,80 @@ insert into alocacoes(pessoa_id, projeto_id, horas_semana) values(1,1,10), (2,1,
 select * from tarefas;
 
 -- Inner Join
+/*
+Pessoas com Tarefas atribuidas
+(somente quem tem correspondencia em ambas as tabelas)
+*/
 select pessoas.id, pessoas.nome, tarefas.id, tarefas.descricao, tarefas.status 
 from pessoas
 inner join tarefas
 on tarefas.id = pessoas.id;
+
+-- Equi join
+/*
+- Definição: É um INNER JOIN em que a condição de junção usa apenas igualdade (=).
+- Observação: Todo INNER JOIN padrão é u EQUI JOIN, mas o termo é usado para diferenciar de joins
+que usam outros operadores (>, <, !=, etc).
+- Exemplo prático: Pessoas ligadas a tarefas pela chave estrangeira (igualdade de ID).
+
+invés de usar:
+from pessoas inner join tarefas on tarefas.id = pessoas.id;
+você usaria USING, desse modo - from pessoas inner join tarefas using (id);
+*/
+select 
+pessoas.id, 
+pessoas.nome, 
+tarefas.id,
+tarefas.descricao, 
+tarefas.status 
+from pessoas inner join tarefas using (id);
+
+-- Left Join
+/*
+- Definição: Retorna todos os registros da tabela da esquerda
+(a primeira citada no FROM), e os registros correspondentes da tabela da direita.
+Se não houver correspondências, os campos da tabela da direita vêm como NULL.
+- Exemplo prático: Listar todas as pessoas, mesmo as que não possuem tarefas.
+*/
+
+Select p.id, p.nome, t.id as "Tarefas ID", t.descricao, t.status
+from pessoas p left join tarefas t on p.id = t.pessoa_id order by p.id, t.id;
+
+-- para saber qual JOIN (left, right) vai depender de como esta disposto as entidades da query
+
+
+-- Não quero mostrar os registros de quem não tem tarefas
+Select p.id, p.nome, t.id as "Tarefas ID", t.descricao, t.status
+from pessoas p left join tarefas t
+on p.id = t.pessoa_id
+where t.id is null;
+-- o "where t.id is null" serve como uma condicional, mostrando apenas quem não tem tarefas
+
+-- Mostrando os registros com relacionamentos com tarefas.
+Select p.id, p.nome, t.id as "Tarefas ID", t.descricao, t.status
+from pessoas p left join tarefas t
+on p.id = t.pessoa_id
+where t.id is not null;
+-- o diferencial aqui é o "IS NOT NULL" que mostra apenas os que tem relacionamento com tarefas.
+
+-- Right join:
+/*
+- Definição: É o inverso do LEFT JOIN. Retorna todos os registros da tabela da direita e os
+correspondentes da tabela da esquerda.
+Se não houver correspondência, os campos da tabela da esquerda vêm como NULL.
+Exemplo prático: Listar todas as tarefas, mesmo aquelas que ainda não tem pessoas atribuidas.
+*/
+
+select t.id as "Tarefa ID", t.descricao, t.status, p.id as "Pessoa ID", p.nome
+from pessoas p right join tarefas t
+on p.id = t.pessoa_id;
+
+-- mostrar tarefas sem pessoas atribuida
+select t.id as "Tarefa ID", t.descricao, t.status, p.id as "Pessoa ID", p.nome
+from pessoas p right join tarefas t
+on p.id = t.pessoa_id
+where t.id id null;
+
 
 
 

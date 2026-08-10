@@ -1,0 +1,12 @@
+1. Identifique quais aplicativos no seu celular você acredita ser:
+
+- Nativos : Galeria, Telefone, Câmera 
+- Híbridos : Instagram, Pinterest, Linkedin
+- Web : Gov.br, Notion, Mercado Livre
+
+2. Discuta quais tecnologias você utilizaria para desenvolver: App bancário, app de delivery, rede social e sistema empresarial interno
+
+- Aplicativo bancário : Kotlin/Swift para melhorar e experiência do usuário e o desempenho do app
+- App de delivery : React Native para facilitar o desenvolvimento/manutenção com código único pois o app exige poucas funções nativas
+- Rede social : React Native e Expo, usando o framework para acessar os recursos como câmera e microfone de forma facilitada e usando 01 código-fonte para 02 sistemas operacionais
+- Sistema interno de empresa : Kotlin/Swift para maximizar o desempenho do app e otimizar o trabalho dos funcionários

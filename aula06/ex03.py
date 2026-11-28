@@ -21,3 +21,5 @@ plt.xlabel("Frequências")
 plt.ylabel("Valores")
 plt.title("Distribuição dos Tempos de Requisição")
 plt.show()
+
+# os outliers 500 e 550 alteraram de forma relevante a média, mas a mediana sofreu uma interferência quase nula

@@ -1,264 +1,237 @@
 # Estatística - Aula 06
 
-## Medidas de tendência central
+## Medidas de dispersão
 
-Considere uma API com as seguintes medições dos tempos de resposta para diferentes requisições:
+Na aula anterior, aprendemos sobre medidas de tendência central: médias, mediana, moda e outliers.
 
-```
-req01 - 100ms
-req02   90ms
-req03 - 105ms
-req04 - 120ms
-req05 - 115ms
-```
-
-Se alguém te perguntar "Qual o tempo de resposta típico desse serviço?", como responder?
-
-Um relatório com todos os dados crus não é nada prática. Precisamos de um indicador representativo, que busca estar no "centro" da distribuição dos valores.
-
-Uma medida de **tendência central** busca representar um conjunto de dados através de um único valor central.
-
-- Média (x̄) : a soma de todos os valores dividida pelo total de dados;
-- Mediana (Md) : o valor na posição central quando os dados estão ordenados;
-- Moda (Mo) : o valor que mais aparece no conjunto de dados;
-
-### Média Aritmética
-
-A média aritmética é a medida central mais intuitiva. Ela é considerada o "ponto de equilíbrio físico" entre os dados.
+Medidas de tendência central além da média ajudam a entender que conjuntos de dados com médias iguais não necessariamente são iguais.
 
 ```
-# fórmula matemática
+grupo_a = [10, 10, 10, 10, 10]
+grupo_b = [2, 6, 10, 14, 18]
 
-x̄ = (x₁ + x₂ + x₃ + xₙ) / n 
-
-x̄ = média aritmética; xᵢ = valor individual; n = total de dados
-
-# exemplo 
-
-notas: { 10, 8, 7.5}
-
-média = (10 + 8 + 7.5) / 3 = 8.5
+media_a = ( 10 + 10 + 10 + 10 + 10 / 5 ) = (50 / 5) = 10
+media_b = (2 + 6 + 10 + 14 + 18) = (50 / 5) = 10
 ```
 
-Para calcular média em python puro:
+Observe os grupos acima: ao calcular a média de cada um, o resultado é o mesmo, mas são grupos estruturalmente diferentes.
+
+Se você analisar do ponto de vista espacial dos dados, o grupo A está inteiramente concentrado no valor 10, enquanto o grupo B possui dados espalhados/dispersos em diferentes valores.
 
 ```
-# Exemplo de cálculo em Python puro
-notas = [8, 7, 9, 6, 10]
-
-# Somando e dividindo manualmente
-soma = sum(notas)
-
-quantidade = len(notas)
-
-media = soma / quantidade
-
-print(media) # Saída esperada: 8.0
+grupo_a = (10 <---|-|-|-|-|)
+grupo_b = (<---2---6---10---14---18--->)
 ```
 
-Utilizando a biblioteca Pandas, use o método interno `mean()` para manipular `Series`.
+Em A, todos os valores estão colados na média, ou seja, há **dispersão zero**. Em B, os valores estão bem espalhados em relação ao centro, condição conhecida como **dispersão** ou **variabilidade**.
+
+### Dispersão
+
+Dispersão indica o quanto os valores em um conjunto de dados estão afastados uns dos outros ou de uma medida central, normalmente a média.
+
+Baixa dispersão significa um conjunto com dados mais concentrados ao redor da média - mais homogêneos e previsíveis. Alta dispersão significa um conjunto de dados mais variável - mais heterogêneos e imprevisíveis.
 
 ```
+Tempos de resposta (ms)
+
+Servidor A = {100, 101, 99, 100, 100}
+Servidor B = {50, 150, 80, 120, 100}
+```
+
+Podemos presumir que o servidor A é mais previsível que B medindo justamente a dispersão. Enquanto A parece mais estável e recomendável para sistemas de alta precisão, B demonstra um comportamento mais instável que podem significar oscilações/gargalos na rede ou instabilidades temporárias.
+
+### Amplitude (A)
+
+**Amplitude** é a medida de dispersão mais simples. Representa *a distância absoluta entre o maior e o menor valor* do conjunto de dados.
+
+```
+# fórmula amplitude
+A = Xₘₐₓ - Xₘᵢₓ
+
+# exemplo
+conjunto = {10, 12, 15, 18, 20}
+A = (20 - 10) = 10
+```
+
+Em `python`, as funções `max()` e `min()` buscam, respectivamente, o maior e o menor valor em uma lista, facilitando o cálculo da amplitude. Com `pandas`, funções com os mesmos nomes existem para aplicar em Series (geralmente colunas inteiras de planilhas)
+
+```
+dados = [10, 12, 15, 18, 20]
+
+# Cálculo da amplitude em Python Puro
+
+amplitude = max(dados) - min(dados)
+print("Lista de dados:", dados)
+print("Amplitude calculada:", amplitude)
+
+# Resultado esperado: 10
+
 import pandas as pd
 
-# Criando uma Series a partir da lista
+valores = [10, 12, 15, 18, 20]
+dados = pd.Series(valores)
 
-notas = pd.Series([8, 7, 9, 6, 10])
+# Cálculo da amplitude usando os métodos max() e min()
 
-# Calculando a média de forma direta
-
-media = notas.mean()
-
-print(media) # Saída esperada: 8.0
+amplitude = dados.max() - dados.min()
+print("Series Pandas:\n", dados)
+print("Amplitude no Pandas:", amplitude)
 ```
 
-Também existe o método `describe()`, cuja análise estatística traz vários dados, incluindo `mean`.
-
-```
-import pandas as pd
-
-notas = pd.Series([8, 7, 9, 6, 10])
-
-# Exibindo o resumo estatístico completo
-
-print(notas.describe())
-```
-
-No entanto, a média aritmética apresenta um problema importante.
-
-Considere o conjunto {10, 10, 10, 10, 100} - a média exata desses dados é 28. Mas 28 representa bem o centro desse conjunto?
-
-Observe que um único valor 100 é muito discrepante em relação aos outros dados, que são todos 10. **Valores discrepantes podem distorcer completamente o comportamento da média de um conjunto**. Isso porque eles "puxam" a média para cima ou para baixo, diminuindo a representatividade da medida.
-
-Esse valor discrepante/extremo é conhecido como *Outlier*.
-
-### Mediana
-
-É o valor que ocupa a posição central quando os dados estão ordenados, seja em ordem crescente ou decrescente. A mediana "divide o conjunto ao meio", com 50% dos dados acima e 50% abaixo.
-
-```
-# conjunto ordenado
-
-{3, 5, 7, 9, 11}
-
-{3, 5, [7], 9, 11}
-
-# mediana = 7
-```
-
-E quando a quantidade dos dados é ímpar? Você tira a média dos 2 valores no centro!
-
-```
-# conjunto ordenado
-
-{10, 20, 30, 40}
-
-{10, [20, 30], 40}
-
-# mediana = (20 + 30) / 2
-
-# mediana = 25 
-```
-
-Utilizando a biblioteca Pandas, calcule a mediana usando o método interno `median()`. Ele serve para `Series` e `Dataframes`, e cuida sozinho da ordenação dos dados e de conjuntos com total ímpar/par.
-
-```
-import pandas as pd
-
-# Definindo o conjunto de notas
-notas = pd.Series([8, 7, 9, 6, 10])
-
-# Calculando a mediana diretamente
-mediana = notas.median()
-
-print(mediana) # Saída esperada: 8.0
-```
-
-Comparando média e mediana, podemos descobrir uma diferença de "sensibilidade" entre as duas medidas centrais: **Outliers afetam drasticamente médias, mas não tem quase nenhuma importância ao calcular mediana**. Isso porque a média usa todos os valores, e a mediana não - ela só "olha" pra 1 valor.
-
-Portanto, a mediana é bem mais eficiente contra assimetrias e Outliers, pois representa esses conjuntos de dados com mais fidelidade que a média.
-
-### Moda
-
-Medida de tendência central que indica o valor mais frequente em um determinado conjunto.
-
-O valor que "está na moda" é simplesmente o que mais se repete.
+A limitação da amplitude é que ela ignora os valores intermediários, pois considera apenas os 2 extremos. Isso significa que outliers podem gerar amplitudes gigantescas que não representam fielmente a realidade do conjunto.
 
 ```
 # exemplo
-[2, 3, 3, 4, 5]
 
-valor | ocorrências
-2 | x1
-3 | x2
-4 | x1
-5 | x1
+conjunto_1 = {10, 11, 12, 13, 100}
+conjunto_2 = {10, 30, 50, 70, 100}
 
-# moda = 3
+amp_1 = 90
+amp_2 = 90
 ```
 
-Usando a biblioteca Pandas, calcule a moda em python pelo método interno `mode()`, que serve para `Series` e `Dataframes`. A saída dele é sempre uma `Series` e não um único número - isso ocorre porque um conjunto de dados pode ter mais de uma moda simultaneamente...
+### Variância (σ²)
+
+*Quantifica o afastamento conjunto dos valores em relação à média*.
+
+1 - Calcule a média do conjunto
+2 - Calcule a diferença de cada valor individual com a média
+3 - Eleve essas diferenças ao quadrado
+4 - Calcule a média das diferenças quadradas
+
+Para descobrir a variância, elevamos as diferenças ao quadrado resolvendo o seguinte problema: em qualquer conjunto de dados, a soma das diferenças dos valores com a média é sempre zero (os valores abaixo da média anulam os valores acima da média), mas o zero não significa nada para o conjunto. 
+
+Para evitar que as diferenças se anulem, elevamos cada uma ao quadrado, conseguindo apenas números positivos. Essa prática também penaliza severamente outliers.
 
 ```
-import pandas as pd
+# fórmula da variância
+σ² = ∑(xᵢ - μ)² / n
 
-# Definindo o conjunto de dados
-dados = pd.Series([2, 3, 3, 4, 5])
-
-# Calculando a moda
-moda = dados.mode()
-
-print(moda)
-
-# Saída esperada:
-# 0 3
-# dtype: int64
+σ = variância populacional
+xᵢ = valores individuais
+μ = média aritmética
+n = tamanho do conjunto
 ```
 
-**Conjunto bimodal** é um conjunto de dados no qual 2 ou mais valores empatam em frequência máxima, constituindo 2 ou mais modas para o mesmo conjunto.
-
-*(Obs.: unimodal = 1 moda, bimodal = 2 modas, multimodal = 3+ modas)*
-
-```
-# exemplo
-[1, 1, 2, 2, 3] -> conjunto bimodal
-
-valores | ocorrências
-1 | x2
-2 | x2
-3 | x1
-
-# moda = {1, 2}
-```
-
-A moda é interessante para analisar dados **não categóricos (não numéricos)**: diferente da média e mediana que exigem operações ou ordenação, a moda conta ocorrências. 
-
-Imagine um conjunto de palavras. Não há como calcular a média delas, e a ordenação das mesmas pode ser mais demorada (ordem alfabética). É bem mais simples contar quantas vezes cada uma aparece.
-
-```
-# exemplo
-['Windows', 'Windows', 'Linux', 'macOS', 'Linux', 'Windows']
-
-valores | ocorrências
-'Windows' | x3
-'Linux' | x2
-'macOS' | x1
-
-# moda = 'Windows'
-```
-
-Como a moda usa os valores que mais aparecem e, por definição, Outliers são valores menos frequentes e mais distantes do centro do conjunto, podemos dizer que a moda possui uma sensibilidade nula à Outliers.
-
-### Média Ponderada
-
-Na média ponderada, a importância (peso) dos valores pode variar. Nesse caso, cada elemento é multiplicado por seu respectivo peso, e o resultado acumulado é dividido pela soma dos pesos.
-
-```
-# fórmula matemática
-
-x̄ₚ = (Σ xᵢ · wᵢ) / Σ wᵢ
-
-# exemplo
-avaliação | nota | peso
-prova | 8.0 | 3.0
-trabalho | 7.0 | 2.0
-projeto | 10.0 | 5.0
-
-media_ponderada = (8*3) + (7*2) + (10*5) / (3+2+5) = 88/10 = 8.8
-```
-
-Em python, use a função `zip()` para unir uma lista de elementos com uma lista de pesos. Aplicando a multiplicação e a soma, conseguimos calcular a média ponderada sem depender de pacotes externos.
-
-```
-# Exemplo em Python estruturado
-notas = [8, 7, 10]
-pesos = [3, 2, 5]
-
-# Utilizando compreensão de lista e zip()
-numerador = sum(
- nota * peso
- for nota, peso in zip(notas, pesos)
-)
-
-denominador = sum(pesos)
-media_ponderada = numerador / denominador
-
-print(media_pond) # Saída esperada: 8.8
-```
-
-Já a biblioteca NumPy oferece um método `average()` específico para média ponderada. Ele usa o parâmetro `weights` para associar uma lista de valores a uma lista de pesos. É considerado um padrão para ciência de dados, *machine learning* e processamento de matrizes multidimensionais.
+No python, o `numpy` calcula variância populacional por padrão, usando o método `np.var()`. Excelente para computação científica de alta performance.
 
 ```
 import numpy as np
 
-notas = [8, 7, 10]
-pesos = [3, 2, 5]
+dados = np.array([8, 10, 12])
 
-# Utilizando a função np.average()
-media_pond = np.average(
- notas,
- weights=pesos
-)
+# O NumPy calcula por padrão a variância populacional
 
-print(media_pond) # Saída esperada: 8.8
+variancia = np.var(dados)
+print("Valores:", dados)
+print("Variância (NumPy):", variancia)
+
+# Resultado esperado: 2.6666666666666665
+```
+
+Já o `pandas` calcula a variância **amostral** por padrão, ou seja, o método `dados.var()` divide por `n - 1`. Para obter a variância populacional, use o parâmetro `ddof=0`.
+
+```
+import pandas as pd
+
+dados = pd.Series([8, 10, 12])
+
+# 1. Variância Amostral (padrão do Pandas - divide por n-1)
+var_amostral = dados.var()
+print("Variância Amostral:", var_amostral) # Retorna 4.0
+
+# 2. Variância Populacional (divide por N)
+var_populacional = dados.var(ddof=0)
+print("Variância Populacional:", var_populacional) # Retorna 2.67
+```
+
+Enquanto a **variância populacional** representa todos os dados possíveis (divisão por `n`), a variância amostral representa uma parcela/subconjunto dos dados (divisão por `n-1` conhecida como *correção de Bessel* que reduz o viés de subestimação)
+
+### Desvio padrão (σ)
+
+Raiz quadrada da variância. Resolve o problema da unidade de medida da variância (ao quadrado vira unidade original, por exemplo ms² -> ms)
+
+Mede a mesma característica da variância: dispersão, mas em escala diferente.
+
+```
+# fórmula desvio padrão
+σ = √σ²
+
+# exemplo
+σ² = 2.67
+σ = √2.67 ≈ 1.63
+```
+
+No exemplo acima, imagine que a unidade de medida dos dados fosse "notas". A variância retorna "notas²", que não faz muito sentido. O desvio padrão retorna aproximadamente 1.63 notas, que faz mais sentido na análise da dispersão.
+
+De modo geral, o desvio padrão facilita a comunicação e interpretação dos resultados. 
+
+Imagine uma API com média de tempo de resposta igual a 100 milissegundos. No caso 1, calcula-se um desvio padrão de 2ms, o que significa tempos muito próximos da média, altamente estável. No caso 2, calcula-se um desvio padrão de 40ms, o que significa tempos que oscilam entre muito rápidos e muito lentos.
+
+A média é igual em ambos os casos, mas a experiência do usuário e o SLA no caso 1 são muito melhores.
+
+Em python, a biblioteca `numpy` calcula o desvio padrão populacional com `np.std(dados)`. Já o `pandas` calcula o desvio padrão amostral com `dados.std()`. Use o parâmetro `ddof=0` para obter o desvio populacional no `pandas`.
+
+```
+import numpy as np
+import pandas as pd
+
+valores = [8, 10, 12]
+dados_np = np.array(valores)
+dados_pd = pd.Series(valores)
+
+# 1. NumPy (Populacional por padrão)
+dp_np = np.std(dados_np)
+print("Desvio Padrão NumPy:", dp_np) # 1.63
+
+# 2. Pandas (Amostral por padrão)
+dp_pd = dados_pd.std()
+print("Desvio Padrão Pandas:", dp_pd) # 2.0
+```
+
+Enquanto o **desvio padrão populacional** mede a variabilidade de toda a população de dados (raiz quadrada da variância populacional), o **desvio padrão amostral** estima a dispersão populacional a partir de uma amostra (raiz quadrada da variância amostral).
+
+### Conclusões
+
+Unindo as medidas de tendência central com as de dispersão, podemos descrever o comportamento de conjuntos de dados com mais fidelidade.
+
+| grupo | média | amplitude | variância pop. | desvio padrão pop. |
+| --- | --- | --- | --- | --- |
+| [10, 10, 10, 10, 10] | 10 | 0 | 0 | 0 |
+| [2, 6, 10, 14, 18] | 10 | 16 | 32 | 5.66 |
+
+Considere 2 sistemas A e B e seus respectivos tempos de resposta.
+
+| grupo | média | amplitude | variância pop. | desvio padrão pop. |
+| --- | --- | --- | --- | --- |
+| [120, 125, 121, 119, 123, 122] | ~121.7 | 6 | ~3.9 | ~1.98 |
+| [50, 200, 80, 300, 110, 150] | ~149 | 100 | ~6914 | ~83 |
+
+Note que A é mais previsível: *quase todos os usuários recebem a resposta em aproximadamente 120 ms*, revelando uma infraestrutura saudável e otimizada. Já o sistema B apresenta inconsistência extrema (*Jitter*): *alguns usuários recebem respostas muito rápidas, outros sofrem com lentidão*, indicando picos de carga ou problemas de rede.
+
+Algumas das variáveis que um desenvolvedor pode avaliar durante a análise da dispersão:
+- **Latência de rede**: variação na estabilidade da conexão física dos pacotes (*jitter*)
+- **Uso de CPU**: processamento de cargas constantes ou com picos violentos de execução
+- **Consumo de memória**: detecta vazamentos (*leak*) a partir de uma dispersão constante ou crescente
+- **Tempo de execução**: valida algoritmos críticos ou consultas em bancos de dados
+- **Requisições por segundo**: dispersão do tráfego de requisições durante um período comercial
+- **Taxa de erros**: monitora se falhas ocorrem de forma estável ou em picos de sobrecarga na rede
+
+Todas as métricas de dispersão num único scrip python:
+
+```
+import pandas as pd
+
+tempos = pd.Series([
+ 120, 125, 121, 119, 123, 122
+])
+
+print("Média:", tempos.mean())
+print("Amplitude:", tempos.max() - tempos.min())
+
+# Nota: var() e std() no Pandas usam ddof=1 (amostra)
+
+print("Variância (Amostral):", tempos.var())
+print("Desvio Padrão (Amostral):", tempos.std())
+print("Desvio Padrão (Populacional):", tempos.std(ddof=0))
 ```

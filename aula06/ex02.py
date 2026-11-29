@@ -1,15 +1,38 @@
 import pandas as pd
 
-salarios = pd.Series([2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 20000])
+grupo_a = [100, 100, 100, 100, 100]
+grupo_b = [80, 90, 100, 110, 120]
 
-media = salarios.mean()
+n = 0
 
-mediana = salarios.median()
+print(f'=== Análise de conjuntos de dados ===')
 
-moda = salarios.mode()
+for grupo in [grupo_a, grupo_b]:
+    series = pd.Series(grupo)
+    media = series.mean()
+    mediana = series.median()
+    amplitude = series.max() - series.min()
+    variancia_amostral = series.var()
+    variancia_populacional = series.var(ddof=0)
+    desvio_amostral = series.std()
+    desvio_populacional = series.std(ddof=0)
+    print(f'=== Análise n°{n} ===')
+    print(f'Conjunto = {grupo}')
+    print(f'Média aritmética = {media}')
+    print(f'Mediana = {mediana}')
+    print(f'Valor máximo = {series.max()}')
+    print(f'Valor mínimo = {series.min()}')
+    print(f'Amplitude = {amplitude}')
+    print(f'Variância amostral = {variancia_amostral}')
+    print(f'Variância populacional = {variancia_populacional}')
+    print(f'Desvio padrão amostral = {desvio_amostral}')
+    print(f'Desvio padrão populacional = {desvio_populacional}')
+    n = n + 1
 
-print('média: ', media)
-print('mediana: ', mediana)
-print('moda: ', moda)
-
-print('A média salarial não representa bem o conjunto de salários pela preseça do outlier 20000. Esse valor sozinho puxou a média para cima. A melhor medida nesse caso seria a mediana.')
+# o grupo B apresenta maior dispersão de dados porque todas as 
+# métricas de dispersão são maiores que as do grupo A, que por 
+# sinal são todas nulas. Isso ocorre porque o grupo A é composto
+# por valores iguais (100), enquanto o grupo B é composto por
+# diferentes valores, produzindo as mesmas média e mediana, mas 
+# altas amplitude (o maior valor é distante do menor valor) e 
+# desvios padrão (grande distância de cada valor até a média)

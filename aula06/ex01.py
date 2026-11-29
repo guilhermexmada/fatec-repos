@@ -1,17 +1,22 @@
 import pandas as pd
 
-notas = pd.Series([7, 8, 6, 9, 7, 5, 8, 7, 10, 6, 8, 9, 7, 5, 6, 8, 7, 9, 8, 10])
+dados = [10, 12, 15, 18, 20]
+series = pd.Series(dados)
 
-media = notas.mean()
+media = series.mean()
+mediana = series.median()
 
-mediana = notas.median()
+valor_max = series.max()
+valor_min = series.min()
+amplitude = valor_max - valor_min
 
-moda = notas.mode()
+variancia_pop = series.var(ddof=0)
 
-maximo = notas.max()
+desvio_pop = series.std(ddof=0)
 
-minimo = notas.min()
-
-print(f'\n media: {media} \n mediana: {mediana} \n moda: {moda} \n máximo: {maximo} \n mínimo: {minimo}')
-
-print('\nComo o conjunto é numeroso e não apresenta outliers, a média é eficiente')
+print(f'Conjunto de dados: {dados}')
+print(f'Média: {media}')
+print(f'Mediana: {mediana}')
+print(f'Amplitude: {amplitude}')
+print(f'Variância populacional: {variancia_pop}')
+print(f'Desvio padrão populacional: {desvio_pop}')

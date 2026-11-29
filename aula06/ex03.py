@@ -1,25 +1,30 @@
 import pandas as pd
-import matplotlib.pyplot as plt
 
-tempos = pd.Series([100, 105, 110, 108, 115, 120, 125, 130, 500, 550])
+servidor_a = [100, 102, 98, 101, 99]
+servidor_b = [70, 130, 90, 110, 100]
 
-media = tempos.mean()
-mediana = tempos.median()
-moda = tempos.mode()
-maxi = tempos.max()
-mini = tempos.min()
+series_a = pd.Series(servidor_a)
+series_b = pd.Series(servidor_b)
 
-print('média: ', media)
-print('mediana: ', mediana)
-print('moda: ', moda)
-print('máximo: ', maxi)
-print('mínimo: ', mini)
+media_a = series_a.mean()
+media_b = series_b.mean()
 
-hist = tempos.hist(bins=6)
+amp_a = series_a.max() - series_a.min()
+amp_b = series_b.max() - series_b.min()
 
-plt.xlabel("Frequências")
-plt.ylabel("Valores")
-plt.title("Distribuição dos Tempos de Requisição")
-plt.show()
+desv_pop_a = series_a.std(ddof=0)
+desv_pop_b = series_b.std(ddof=0)
 
-# os outliers 500 e 550 alteraram de forma relevante a média, mas a mediana sofreu uma interferência quase nula
+print('=== Servidor A ===')
+print(f'Média: {media_a}')
+print(f'Amplitude: {amp_a}')
+print(f'Desvio padrão populacional: {desv_pop_a}')
+print('=== Servidor B ===')
+print(f'Média: {media_b}')
+print(f'Amplitude: {amp_b}')
+print(f'Desvio padrão populacional: {desv_pop_b}')
+
+# O servidor A apresenta maior estabilidade que o servidor B, tendo em vista
+# uma amplitude de 4 contra 60 (não apresenta outliers) e um desvio padrão
+# de 1.4 contra 20 (tempos de resposta bem consistentes, ou seja, sempre próximos da média)
+# Isso significa, em última instância, maior previsibilidade e melhor experiência para o usuário

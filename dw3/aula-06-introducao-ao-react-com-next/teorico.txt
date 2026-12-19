@@ -1,0 +1,65 @@
+- React é um biblioteca JS desenvolvida pelo facebook para construir UIs interativas e reutilizáveis
+- Facilita componentização dos elementos de design, podendo reutilizá-los em diferentes partes da aplicação
+- Performance eficiente com uso do Virtual DOM e comunidade ativa
+
+Principais características do React:
+- COMPONENTES : tudo em React é baseado em componentes -> blocos independentes e reutilizáveis da UIs
+- DOM Virtual : usa o conceito de Virtual DOM para atualizar UI de forma eficiente, minimizando núm de operações diretas no DOM real e alavancando desempenho
+    - Cria uma cópia do DOM real e, na hora de alterar algo, atualiza apenas o elemento modificado e não recarrega o DOM inteiro, como é padrão no navegador
+- JSX : sintaxe semelhante ao HTML, usada dentro do JS para descrever como a interface deve ser renderizada
+    - Os elementos de design são JSX e não HTML
+
+Quando usar React?
+- Aplicações de página única (SPA, landing page) onde a UX é crucial
+    - Single Page Applications com React normalmente não possuem momentos de carregamento ou aparecimento de páginas brancas, porque tudo é renderizado numa mesma página ao invés de carregar o conteúdo em partes separadas da aplicação
+- Projetos que precisam de bastante desempenho e interatividade
+- Necessidade de reutilizar componentes em várias partes da aplicação
+
+Estados no React
+- Estado no React representa dados que podem mudar ao longo do tempo -> responde interações do usuário ou mudanças no ambiente (como vindas de uma API)
+- Cada componente React pode ter seu próprio estado, o que o torna INDEPENDENTE e REATIVO
+    - Componente carregado pela primeira vez = renderizado ou carregado
+    - Componente recarregado após uma ação = re-renderizado ou recarregado
+
+const [estado, setEstado] = useState(valor)
+    - useState é um hook (gancho) do React que inicializa um Estado em React
+    - setEstado = função que altera/atualiza o valor de um Estado em React
+
+- Next.js é um framework de desenvolvimento para React que permite criar aplicativos com funcionalidades adicionais, como:
+    - Renderização no server-side (SSR)
+    - Geração estática de páginas (SSG)
+- O Next foi criado pela Vercel, combinando a simplicidade do React com funcionalidades avançadas, facilitando programação web moderna
+- SSR : ao contrário do react puro, que renderiza a aplicação no navegador, o next pode renderizar páginas no servidor antes mesmo de enviá-las para o cliente -> melhora tempo de carregamento inicial e SEO (resultados/relevância no algoritmo de busca)
+    - O motor de busca consegue ler o conteúdo no servidor e melhora a indexação do site
+- SSG : gera páginas HTML estáticas no momento da construção do projeto, aumentando significamente performance para conteúdos que não mudam frequentemente
+
+criar projeto react (next)
+    npx create-next-app .
+rodar projeto react (next)
+    npm run dev
+
+
+C:\Users\fatec-dsm3\Desktop\guilhermeshimadapereira\reactnext\react-aula-01-fundamentos>npx create-next-app .
+Need to install the following packages:
+create-next-app@16.2.1
+Ok to proceed? (y) y
+
+√ Would you like to use the recommended Next.js defaults? » No, customize settings
+√ Would you like to use TypeScript? ... No / Yes
+√ Which linter would you like to use? » ESLint
+√ Would you like to use React Compiler? ... No / Yes
+√ Would you like to use Tailwind CSS? ... No / Yes
+√ Would you like your code inside a `src/` directory? ... No / Yes
+√ Would you like to use App Router? (recommended) ... No / Yes
+√ Would you like to customize the import alias (`@/*` by default)? ... No / Yes
+√ Would you like to include AGENTS.md to guide coding agents to write up-to-date Next.js code? ... No / Yes
+Creating a new Next.js app in C:\Users\fatec-dsm3\Desktop\guilhermeshimadapereira\reactnext\react-aula-01-fundamentos.
+
+
+Next possui roteamento baseado em arquivo -> dentro de src/pages/ ao criar cada arquivo, vai ser criada uma rota da sua aplicação
+src/pages/_app.js -> carrega a aplicação em si 
+src/pages/_document.js -> define a estrutura básica da interface 
+src/pages/index.js -> página/rota principal
+<> </> -> fragments : servem para encapsular tags HTML, permitindo usar +1 tag
+componentes em React são funções -> componentes funcionais
+JSX permite injeção de HTML, semelhantemente ao EJS

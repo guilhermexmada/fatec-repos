@@ -1,0 +1,17 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.revisao_yuri;
+
+/**
+ *
+ * @author fatec-dsm2
+ */
+public class Tabuada {
+    public void imprimirTabuada(int numero){
+        for(int i = 0; i <= 10; i++){
+            System.out.println(numero + " x " + i + " = " + i * numero);
+        }
+    }
+}
